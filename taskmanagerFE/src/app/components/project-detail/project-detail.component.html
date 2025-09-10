@@ -1,0 +1,167 @@
+<div class="project-detail-container">
+  <div class="header">
+    <button class="btn-back" (click)="goBack()">← Indietro</button>
+    <h1>{{ project?.name || "Dettaglio Progetto" }}</h1>
+  </div>
+
+  <div class="project-info" *ngIf="project">
+    <h2>Descrizione</h2>
+    <p>{{ project.description || "Nessuna descrizione disponibile" }}</p>
+  </div>
+
+  <!-- Crea Nuovo Task -->
+  <div class="create-task-section">
+    <h3>Crea Nuovo Task</h3>
+    <form (ngSubmit)="createTask()" #createTaskForm="ngForm">
+      <div class="form-group">
+        <label for="taskTitle">Titolo Task</label>
+        <input id="taskTitle" type="text" [(ngModel)]="newTask.title" name="taskTitle" class="form-input" required />
+      </div>
+
+      <div class="form-group">
+        <label for="taskDescription">Descrizione (opzionale)</label>
+        <textarea
+          id="taskDescription"
+          [(ngModel)]="newTask.description"
+          name="taskDescription"
+          class="form-textarea"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="taskStatus">Stato</label>
+        <select id="taskStatus" [(ngModel)]="newTask.status" name="taskStatus" class="form-select">
+          <option *ngFor="let status of taskStatuses" [value]="status.value">
+            {{ status.label }}
+          </option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="!createTaskForm.form.valid || isCreatingTask">
+        <span *ngIf="isCreatingTask">Creazione...</span>
+        <span *ngIf="!isCreatingTask">Crea Task</span>
+      </button>
+    </form>
+
+    <div class="error-message" *ngIf="error">
+      {{ error }}
+    </div>
+  </div>
+
+  <!-- Lista Tasks -->
+  <div class="tasks-section">
+    <div class="tasks-header">
+      <h3>Tasks</h3>
+      <button class="btn-secondary" (click)="loadTasks()">Ricarica</button>
+    </div>
+
+    <div class="loading" *ngIf="isLoading">Caricamento tasks...</div>
+
+    <div class="tasks-list" *ngIf="!isLoading">
+      <!-- Tasks TODO -->
+      <div class="task-group" *ngIf="getTasks('TODO').length > 0">
+        <h4>🔄 Da Fare</h4>
+        <div class="task-item" *ngFor="let task of getTasks('TODO')">
+          <div class="task-content" *ngIf="editingTask?.id !== task.id">
+            <h5>{{ task.title }}</h5>
+            <p *ngIf="task.description">{{ task.description }}</p>
+            <div class="task-meta">
+              <span class="task-date">{{ formatDate(task.createdAt) }}</span>
+            </div>
+            <div class="task-actions">
+              <button class="btn-small" (click)="startEditTask(task)">Modifica</button>
+              <button class="btn-small btn-danger" (click)="deleteTask(task.id)">Elimina</button>
+              <button class="btn-small btn-success" (click)="updateTaskStatus(task, 'IN_PROGRESS')">Avvia</button>
+            </div>
+          </div>
+
+          <!-- Edit form -->
+          <div class="edit-form" *ngIf="editingTask?.id === task.id">
+            <div class="form-group">
+              <input type="text" [(ngModel)]="editingTask.title" class="form-input" />
+            </div>
+            <div class="form-group">
+              <textarea [(ngModel)]="editingTask.description" class="form-textarea" rows="2"></textarea>
+            </div>
+            <div class="edit-actions">
+              <button class="btn-small" (click)="cancelEditTask()">Annulla</button>
+              <button class="btn-small btn-success" (click)="saveTask()">Salva</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks IN_PROGRESS -->
+      <div class="task-group" *ngIf="getTasks('IN_PROGRESS').length > 0">
+        <h4>⏳ In Corso</h4>
+        <div class="task-item" *ngFor="let task of getTasks('IN_PROGRESS')">
+          <div class="task-content" *ngIf="editingTask?.id !== task.id">
+            <h5>{{ task.title }}</h5>
+            <p *ngIf="task.description">{{ task.description }}</p>
+            <div class="task-meta">
+              <span class="task-date">{{ formatDate(task.createdAt) }}</span>
+            </div>
+            <div class="task-actions">
+              <button class="btn-small" (click)="startEditTask(task)">Modifica</button>
+              <button class="btn-small btn-danger" (click)="deleteTask(task.id)">Elimina</button>
+              <button class="btn-small" (click)="updateTaskStatus(task, 'TODO')">← TODO</button>
+              <button class="btn-small btn-success" (click)="updateTaskStatus(task, 'DONE')">Completa</button>
+            </div>
+          </div>
+
+          <!-- Edit form -->
+          <div class="edit-form" *ngIf="editingTask?.id === task.id">
+            <div class="form-group">
+              <input type="text" [(ngModel)]="editingTask.title" class="form-input" />
+            </div>
+            <div class="form-group">
+              <textarea [(ngModel)]="editingTask.description" class="form-textarea" rows="2"></textarea>
+            </div>
+            <div class="edit-actions">
+              <button class="btn-small" (click)="cancelEditTask()">Annulla</button>
+              <button class="btn-small btn-success" (click)="saveTask()">Salva</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks DONE -->
+      <div class="task-group" *ngIf="getTasks('DONE').length > 0">
+        <h4>✅ Completati</h4>
+        <div class="task-item" *ngFor="let task of getTasks('DONE')">
+          <div class="task-content" *ngIf="editingTask?.id !== task.id">
+            <h5>{{ task.title }}</h5>
+            <p *ngIf="task.description">{{ task.description }}</p>
+            <div class="task-meta">
+              <span class="task-date">{{ formatDate(task.createdAt) }}</span>
+            </div>
+            <div class="task-actions">
+              <button class="btn-small" (click)="startEditTask(task)">Modifica</button>
+              <button class="btn-small btn-danger" (click)="deleteTask(task.id)">Elimina</button>
+              <button class="btn-small" (click)="updateTaskStatus(task, 'IN_PROGRESS')">Riprendi</button>
+            </div>
+          </div>
+
+          <!-- Edit form -->
+          <div class="edit-form" *ngIf="editingTask?.id === task.id">
+            <div class="form-group">
+              <input type="text" [(ngModel)]="editingTask.title" class="form-input" />
+            </div>
+            <div class="form-group">
+              <textarea [(ngModel)]="editingTask.description" class="form-textarea" rows="2"></textarea>
+            </div>
+            <div class="edit-actions">
+              <button class="btn-small" (click)="cancelEditTask()">Annulla</button>
+              <button class="btn-small btn-success" (click)="saveTask()">Salva</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-tasks" *ngIf="tasks.length === 0">
+        <p>Nessun task presente. Crea il primo task!</p>
+      </div>
+    </div>
+  </div>
+</div>

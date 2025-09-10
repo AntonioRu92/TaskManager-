@@ -1,0 +1,18 @@
+{
+  "name": "taskmanager-frontend",
+  "version": "1.0.0",
+  "description": "TaskBoard Frontend with SCSS styling system",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "sass src/scss/main.scss src/css/main.css --style=compressed",
+    "watch:css": "sass src/scss/main.scss src/css/main.css --watch --style=compressed",
+    "dev": "sass src/scss/main.scss src/css/main.css --watch --style=expanded",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["taskboard", "trello", "task-manager", "scss"],
+  "author": "TaskBoard Team",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.80.7"
+  }
+}

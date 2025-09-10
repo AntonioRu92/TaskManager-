@@ -1,0 +1,1585 @@
+// TaskBoard - Modern SCSS Design System
+// Elegant & Professional Color Palette
+
+// ===== COLOR PALETTE =====
+$colors: (
+  // Primary Colors - Deep Ocean Blues
+  primary: #1e3a8a,
+  // Deep royal blue
+  primary-light: #3b82f6,
+  // Bright blue
+  primary-dark: #1e293b,
+
+  // Dark navy
+  // Secondary Colors - Warm Accents
+  secondary: #7c3aed,
+  // Deep purple
+  secondary-light: #a855f7,
+
+  // Light purple
+  // Success & Status Colors
+  success: #059669,
+  // Emerald green
+  success-light: #10b981,
+  // Light emerald
+  warning: #d97706,
+  // Amber orange
+  warning-light: #f59e0b,
+  // Light amber
+  danger: #dc2626,
+  // Red
+  danger-light: #ef4444,
+
+  // Light red
+  // Neutral Palette - Sophisticated Grays
+  gray-50: #f8fafc,
+  gray-100: #f1f5f9,
+  gray-200: #e2e8f0,
+  gray-300: #cbd5e1,
+  gray-400: #94a3b8,
+  gray-500: #64748b,
+  gray-600: #475569,
+  gray-700: #334155,
+  gray-800: #1e293b,
+  gray-900: #0f172a,
+
+  // Text Colors
+  text-primary: #0f172a,
+  text-secondary: #475569,
+  text-muted: #64748b,
+  text-inverse: #f8fafc,
+
+  // Background Colors
+  bg-primary: #ffffff,
+  bg-secondary: #f8fafc,
+  bg-tertiary: #f1f5f9,
+  bg-dark: #0f172a,
+  bg-dark-secondary: #1e293b,
+  bg-dark-tertiary: #334155
+);
+
+// ===== DARK MODE COLORS =====
+$dark-colors: (
+  // Backgrounds
+  bg-primary: #0f172a,
+  bg-secondary: #1e293b,
+  bg-tertiary: #334155,
+
+  // Text
+  text-primary: #f8fafc,
+  text-secondary: #cbd5e1,
+  text-muted: #94a3b8,
+
+  // Cards & Components
+  card-bg: #1e293b,
+  border: #334155
+);
+
+// ===== TYPOGRAPHY =====
+$font-family-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-mono: "JetBrains Mono", "Fira Code", Monaco, Consolas, monospace;
+
+$font-sizes: (
+  xs: 0.75rem,
+  // 12px
+  sm: 0.875rem,
+  // 14px
+  base: 1rem,
+  // 16px
+  lg: 1.125rem,
+  // 18px
+  xl: 1.25rem,
+  // 20px
+  2xl: 1.5rem,
+  // 24px
+  3xl: 1.875rem,
+  // 30px
+  4xl: 2.25rem,
+  // 36px
+  5xl: 3rem,
+  // 48px
+);
+
+$font-weights: (
+  light: 300,
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  extrabold: 800,
+);
+
+// ===== SPACING & SIZING =====
+$spacing: (
+  0: 0,
+  1: 0.25rem,
+  // 4px
+  2: 0.5rem,
+  // 8px
+  3: 0.75rem,
+  // 12px
+  4: 1rem,
+  // 16px
+  5: 1.25rem,
+  // 20px
+  6: 1.5rem,
+  // 24px
+  8: 2rem,
+  // 32px
+  10: 2.5rem,
+  // 40px
+  12: 3rem,
+  // 48px
+  16: 4rem,
+  // 64px
+  20: 5rem,
+  // 80px
+  24: 6rem,
+  // 96px
+);
+
+// ===== BORDERS & RADIUS =====
+$border-radius: (
+  none: 0,
+  sm: 0.125rem,
+  // 2px
+  base: 0.25rem,
+  // 4px
+  md: 0.375rem,
+  // 6px
+  lg: 0.5rem,
+  // 8px
+  xl: 0.75rem,
+  // 12px
+  2xl: 1rem,
+  // 16px
+  3xl: 1.5rem,
+  // 24px
+  full: 9999px,
+);
+
+$shadows: (
+  sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05),
+  base: (
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06),
+  ),
+  md: (
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+  ),
+  lg: (
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+  ),
+  xl: (
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+  ),
+  2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25),
+);
+
+// ===== MIXINS =====
+@mixin transition($property: all, $duration: 0.3s, $timing: ease-in-out) {
+  transition: $property $duration $timing;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin card-style {
+  background: map-get($colors, bg-primary);
+  border: 1px solid map-get($colors, gray-200);
+  border-radius: map-get($border-radius, lg);
+  box-shadow: map-get($shadows, sm);
+
+  [data-theme="dark"] & {
+    background: map-get($dark-colors, card-bg);
+    border-color: map-get($dark-colors, border);
+  }
+}
+
+@mixin hover-lift {
+  @include transition(transform);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+// ===== GLOBAL RESET =====
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// ===== BASE STYLES =====
+:root {
+  // Light mode CSS variables
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $font-sizes {
+    --font-size-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $spacing {
+    --spacing-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $border-radius {
+    --radius-#{$name}: #{$value};
+  }
+}
+
+[data-theme="dark"] {
+  // Dark mode overrides
+  @each $name, $value in $dark-colors {
+    --color-#{$name}: #{$value};
+  }
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-sans;
+  font-size: map-get($font-sizes, base);
+  font-weight: map-get($font-weights, normal);
+  line-height: 1.6;
+  color: map-get($colors, text-primary);
+  background: map-get($colors, bg-secondary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  [data-theme="dark"] & {
+    color: map-get($dark-colors, text-primary);
+    background: map-get($dark-colors, bg-primary);
+  }
+}
+
+// ===== LAYOUT =====
+.container {
+  width: 100%;
+  max-width: 1400px; // Increased for modern wider layouts
+  margin: 0 auto;
+  padding: 0 map-get($spacing, 6);
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 map-get($spacing, 6);
+}
+
+// Main content wrapper
+.main-content {
+  min-height: calc(100vh - 80px);
+  padding: map-get($spacing, 6) 0;
+}
+
+// ===== HEADER =====
+.header {
+  background: map-get($colors, bg-primary);
+  border-bottom: 1px solid map-get($colors, gray-200);
+  box-shadow: map-get($shadows, sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+
+  [data-theme="dark"] & {
+    background: map-get($dark-colors, bg-secondary);
+    border-color: map-get($dark-colors, border);
+  }
+
+  &-content {
+    @include flex-between;
+    padding: map-get($spacing, 4) 0;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &-title {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, 3);
+    font-size: map-get($font-sizes, xl);
+    font-weight: map-get($font-weights, bold);
+    color: map-get($colors, text-primary);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  &-controls {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, 4);
+  }
+}
+
+.app-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, map-get($colors, primary) 0%, map-get($colors, primary-light) 100%);
+  color: white;
+  border-radius: map-get($border-radius, lg);
+  @include flex-center;
+  font-weight: map-get($font-weights, bold);
+  font-size: map-get($font-sizes, lg);
+  box-shadow: map-get($shadows, md);
+}
+
+// ===== BUTTONS =====
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: map-get($spacing, 2);
+  padding: map-get($spacing, 3) map-get($spacing, 6);
+  font-size: map-get($font-sizes, sm);
+  font-weight: map-get($font-weights, medium);
+  text-decoration: none;
+  border: none;
+  border-radius: map-get($border-radius, md);
+  cursor: pointer;
+  @include transition;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Primary Button
+  &-primary {
+    background: linear-gradient(135deg, map-get($colors, primary) 0%, map-get($colors, primary-light) 100%);
+    color: white;
+    box-shadow: map-get($shadows, sm);
+
+    &:hover:not(:disabled) {
+      box-shadow: map-get($shadows, md);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // Secondary Button
+  &-secondary {
+    background: map-get($colors, bg-primary);
+    color: map-get($colors, text-primary);
+    border: 1px solid map-get($colors, gray-300);
+
+    [data-theme="dark"] & {
+      background: map-get($dark-colors, bg-tertiary);
+      color: map-get($dark-colors, text-primary);
+      border-color: map-get($dark-colors, border);
+    }
+
+    &:hover:not(:disabled) {
+      background: map-get($colors, gray-50);
+      border-color: map-get($colors, gray-400);
+
+      [data-theme="dark"] & {
+        background: map-get($colors, gray-700);
+      }
+    }
+  }
+
+  // Danger Button
+  &-danger {
+    background: map-get($colors, danger);
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: map-get($colors, danger-light);
+      box-shadow: map-get($shadows, md);
+      transform: translateY(-1px);
+    }
+  }
+
+  // Success Button
+  &-success {
+    background: map-get($colors, success);
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: map-get($colors, success-light);
+      box-shadow: map-get($shadows, md);
+      transform: translateY(-1px);
+    }
+  }
+
+  // Icon Button
+  &-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: map-get($colors, gray-100);
+    color: map-get($colors, text-secondary);
+    border-radius: map-get($border-radius, md);
+
+    [data-theme="dark"] & {
+      background: map-get($colors, gray-700);
+      color: map-get($dark-colors, text-secondary);
+    }
+
+    &:hover:not(:disabled) {
+      background: map-get($colors, gray-200);
+      color: map-get($colors, text-primary);
+
+      [data-theme="dark"] & {
+        background: map-get($colors, gray-600);
+        color: map-get($dark-colors, text-primary);
+      }
+    }
+  }
+
+  // Size variants
+  &-sm {
+    padding: map-get($spacing, 2) map-get($spacing, 4);
+    font-size: map-get($font-sizes, xs);
+  }
+
+  &-lg {
+    padding: map-get($spacing, 4) map-get($spacing, 8);
+    font-size: map-get($font-sizes, lg);
+  }
+
+  &-block {
+    width: 100%;
+  }
+}
+
+// ===== CONTROL BUTTONS =====
+.control-button {
+  @extend .btn-secondary;
+  font-size: map-get($font-sizes, sm);
+  padding: map-get($spacing, 2) map-get($spacing, 4);
+
+  &.danger {
+    @extend .btn-danger;
+  }
+}
+
+// ===== CARDS =====
+.card {
+  @include card-style;
+  padding: map-get($spacing, 6);
+  margin-bottom: map-get($spacing, 6);
+
+  &-header {
+    @include flex-between;
+    margin-bottom: map-get($spacing, 6);
+    padding-bottom: map-get($spacing, 4);
+    border-bottom: 1px solid map-get($colors, gray-200);
+
+    [data-theme="dark"] & {
+      border-color: map-get($dark-colors, border);
+    }
+  }
+
+  &-title {
+    font-size: map-get($font-sizes, 2xl);
+    font-weight: map-get($font-weights, bold);
+    color: map-get($colors, text-primary);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  &-body {
+    flex: 1;
+  }
+
+  &-footer {
+    margin-top: map-get($spacing, 6);
+    padding-top: map-get($spacing, 4);
+    border-top: 1px solid map-get($colors, gray-200);
+
+    [data-theme="dark"] & {
+      border-color: map-get($dark-colors, border);
+    }
+  }
+}
+
+// Login specific card
+.login-card {
+  max-width: 800px;
+  margin: map-get($spacing, 8) auto;
+}
+
+// ===== FORMS =====
+.form {
+  &-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, 8);
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  &-group {
+    margin-bottom: map-get($spacing, 5);
+  }
+
+  &-label {
+    display: block;
+    font-size: map-get($font-sizes, sm);
+    font-weight: map-get($font-weights, medium);
+    color: map-get($colors, text-primary);
+    margin-bottom: map-get($spacing, 2);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  &-control {
+    width: 100%;
+    padding: map-get($spacing, 3) map-get($spacing, 4);
+    font-size: map-get($font-sizes, base);
+    color: map-get($colors, text-primary);
+    background: map-get($colors, bg-primary);
+    border: 1px solid map-get($colors, gray-300);
+    border-radius: map-get($border-radius, md);
+    @include transition(border-color);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+      background: map-get($dark-colors, bg-tertiary);
+      border-color: map-get($dark-colors, border);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: map-get($colors, primary);
+      box-shadow: 0 0 0 3px rgba(map-get($colors, primary), 0.1);
+    }
+
+    &::placeholder {
+      color: map-get($colors, text-muted);
+
+      [data-theme="dark"] & {
+        color: map-get($dark-colors, text-muted);
+      }
+    }
+  }
+
+  // Status filter specific
+  &-control.status-filter {
+    width: auto;
+  }
+}
+
+// ===== PROJECTS =====
+.projects {
+  &-section {
+    padding: map-get($spacing, 8) 0;
+  }
+
+  &-view {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: map-get($spacing, 6);
+  }
+
+  &-grid,
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: map-get($spacing, 8);
+    margin: map-get($spacing, 8) 0;
+    padding: map-get($spacing, 4);
+
+    // Modern centered layout
+    justify-content: center;
+    align-items: start;
+
+    // Responsive adjustments
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: map-get($spacing, 6);
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: map-get($spacing, 4);
+      padding: map-get($spacing, 2);
+    }
+  }
+}
+
+.project {
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: map-get($spacing, 4);
+    font-size: map-get($font-sizes, 3xl);
+    font-weight: map-get($font-weights, bold);
+    color: map-get($colors, text-primary);
+    margin-bottom: map-get($spacing, 12);
+    text-align: center;
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+
+    // Add decorative elements
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, map-get($colors, primary), transparent);
+      max-width: 100px;
+    }
+  }
+
+  &-card {
+    @include card-style;
+    padding: map-get($spacing, 8);
+    cursor: pointer;
+    @include transition(all, 0.3s);
+    position: relative;
+    overflow: hidden;
+    background: map-get($colors, bg-primary);
+
+    // Modern glass morphism effect
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(map-get($colors, primary), 0.1);
+
+    [data-theme="dark"] & {
+      background: map-get($dark-colors, card-bg);
+      border-color: rgba(map-get($colors, primary-light), 0.2);
+    }
+
+    // Hover effects
+    &:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(map-get($colors, primary), 0.15);
+      border-color: map-get($colors, primary-light);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    // Background gradient on hover
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(map-get($colors, primary), 0.03) 0%,
+        rgba(map-get($colors, primary-light), 0.06) 100%
+      );
+      opacity: 0;
+      @include transition(opacity, 0.3s);
+      pointer-events: none;
+    }
+
+    &.active {
+      border-color: map-get($colors, primary);
+      background: linear-gradient(
+        135deg,
+        rgba(map-get($colors, primary), 0.08) 0%,
+        rgba(map-get($colors, primary-light), 0.12) 100%
+      );
+      box-shadow: 0 8px 32px rgba(map-get($colors, primary), 0.2);
+      transform: translateY(-4px);
+
+      &::after {
+        content: "✓";
+        position: absolute;
+        top: map-get($spacing, 4);
+        right: map-get($spacing, 4);
+        width: 24px;
+        height: 24px;
+        background: map-get($colors, primary);
+        color: white;
+        border-radius: map-get($border-radius, full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: map-get($font-sizes, xs);
+        font-weight: map-get($font-weights, bold);
+      }
+    }
+  }
+
+  &-name {
+    font-size: map-get($font-sizes, xl);
+    font-weight: map-get($font-weights, bold);
+    color: map-get($colors, text-primary);
+    margin-bottom: map-get($spacing, 4);
+    text-align: center;
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  &-description {
+    color: map-get($colors, text-secondary);
+    font-size: map-get($font-sizes, base);
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: map-get($spacing, 6);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-secondary);
+    }
+  }
+
+  &-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: map-get($spacing, 4);
+    border-top: 1px solid map-get($colors, gray-200);
+    margin-top: auto;
+
+    [data-theme="dark"] & {
+      border-color: map-get($dark-colors, border);
+    }
+
+    .stat-item {
+      text-align: center;
+
+      .stat-number {
+        font-size: map-get($font-sizes, lg);
+        font-weight: map-get($font-weights, bold);
+        color: map-get($colors, primary);
+        display: block;
+      }
+
+      .stat-label {
+        font-size: map-get($font-sizes, xs);
+        color: map-get($colors, text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}
+
+// ===== BOARD =====
+// ===== BOARD =====
+.board {
+  &-container {
+    padding: map-get($spacing, 8) 0;
+    background: linear-gradient(135deg, map-get($colors, bg-secondary) 0%, map-get($colors, bg-tertiary) 100%);
+    min-height: calc(100vh - 120px);
+
+    [data-theme="dark"] & {
+      background: linear-gradient(
+        135deg,
+        map-get($dark-colors, bg-primary) 0%,
+        map-get($dark-colors, bg-secondary) 100%
+      );
+    }
+  }
+
+  &-controls {
+    @include flex-between;
+    margin-bottom: map-get($spacing, 8);
+    gap: map-get($spacing, 4);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 map-get($spacing, 6);
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &-columns {
+    display: flex;
+    gap: map-get($spacing, 6);
+    overflow-x: auto;
+    padding: map-get($spacing, 6);
+    min-height: 600px;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    // Centered layout with proper spacing
+    justify-content: center;
+
+    // When there are fewer columns, center them
+    &.centered {
+      justify-content: center;
+    }
+
+    // Scroll styling
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: rgba(map-get($colors, gray-200), 0.5);
+      border-radius: map-get($border-radius, full);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: map-get($colors, gray-400);
+      border-radius: map-get($border-radius, full);
+
+      &:hover {
+        background: map-get($colors, gray-500);
+      }
+    }
+  }
+
+  &-column {
+    min-width: 380px;
+    max-width: 380px;
+    @include card-style;
+    padding: map-get($spacing, 6);
+    height: fit-content;
+    background: map-get($colors, bg-primary);
+    border: 2px solid map-get($colors, gray-200);
+    flex-shrink: 0;
+    position: relative;
+
+    // Modern shadow and styling
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+
+    [data-theme="dark"] & {
+      background: map-get($dark-colors, card-bg);
+      border-color: map-get($dark-colors, border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    // Column-specific colors and modern styling
+    &#todo-column {
+      border-top: 6px solid map-get($colors, gray-400);
+
+      .column-title {
+        color: map-get($colors, gray-600);
+      }
+
+      &::before {
+        background: linear-gradient(135deg, rgba(map-get($colors, gray-400), 0.1) 0%, transparent 100%);
+      }
+    }
+
+    &#in-progress-column {
+      border-top: 6px solid map-get($colors, warning);
+
+      .column-title {
+        color: map-get($colors, warning);
+      }
+
+      &::before {
+        background: linear-gradient(135deg, rgba(map-get($colors, warning), 0.1) 0%, transparent 100%);
+      }
+    }
+
+    &#done-column {
+      border-top: 6px solid map-get($colors, success);
+
+      .column-title {
+        color: map-get($colors, success);
+      }
+
+      &::before {
+        background: linear-gradient(135deg, rgba(map-get($colors, success), 0.1) 0%, transparent 100%);
+      }
+    }
+
+    // Subtle background gradient
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      z-index: 0;
+    }
+
+    // Ensure content is above the gradient
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+}
+
+.column {
+  &-header {
+    @include flex-between;
+    margin-bottom: map-get($spacing, 6);
+    padding: map-get($spacing, 4) map-get($spacing, 5);
+    background: linear-gradient(135deg, map-get($colors, gray-50) 0%, map-get($colors, gray-100) 100%);
+    border-radius: map-get($border-radius, lg);
+    border: 1px solid map-get($colors, gray-200);
+
+    [data-theme="dark"] & {
+      background: linear-gradient(135deg, map-get($colors, gray-700) 0%, map-get($colors, gray-600) 100%);
+      border-color: map-get($dark-colors, border);
+    }
+  }
+
+  &-title {
+    font-size: map-get($font-sizes, lg);
+    font-weight: map-get($font-weights, bold);
+    color: map-get($colors, text-primary);
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, 3);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+}
+
+.tasks-container {
+  min-height: 500px;
+  padding: map-get($spacing, 3);
+  border-radius: map-get($border-radius, lg);
+  background: linear-gradient(
+    135deg,
+    rgba(map-get($colors, gray-50), 0.5) 0%,
+    rgba(map-get($colors, gray-100), 0.3) 100%
+  );
+  border: 2px dashed transparent;
+  @include transition(all, 0.3s);
+
+  [data-theme="dark"] & {
+    background: linear-gradient(
+      135deg,
+      rgba(map-get($colors, gray-800), 0.3) 0%,
+      rgba(map-get($colors, gray-700), 0.2) 100%
+    );
+  }
+
+  // Drop zone styling when dragging
+  &.drag-over {
+    border-color: map-get($colors, primary);
+    background: linear-gradient(
+      135deg,
+      rgba(map-get($colors, primary), 0.1) 0%,
+      rgba(map-get($colors, primary-light), 0.05) 100%
+    );
+    transform: scale(1.02);
+  }
+
+  // Drop zone when empty
+  &:empty::after {
+    content: "✨ Trascina qui i task o clicca per aggiungerne uno nuovo";
+    display: block;
+    text-align: center;
+    color: map-get($colors, text-muted);
+    font-style: italic;
+    font-size: map-get($font-sizes, sm);
+    padding: map-get($spacing, 12) map-get($spacing, 4);
+    border: 2px dashed map-get($colors, gray-300);
+    border-radius: map-get($border-radius, lg);
+    background: rgba(map-get($colors, gray-50), 0.5);
+    @include transition(all, 0.3s);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-muted);
+      border-color: map-get($dark-colors, border);
+      background: rgba(map-get($colors, gray-700), 0.3);
+    }
+  }
+
+  &:empty:hover::after {
+    border-color: map-get($colors, primary);
+    color: map-get($colors, primary);
+    background: rgba(map-get($colors, primary), 0.05);
+    cursor: pointer;
+  }
+}
+
+.task {
+  &-count {
+    background: linear-gradient(135deg, map-get($colors, primary) 0%, map-get($colors, primary-light) 100%);
+    color: white;
+    padding: map-get($spacing, 1) map-get($spacing, 3);
+    border-radius: map-get($border-radius, full);
+    font-size: map-get($font-sizes, xs);
+    font-weight: map-get($font-weights, bold);
+    min-width: 24px;
+    text-align: center;
+    box-shadow: map-get($shadows, sm);
+  }
+
+  &-card {
+    background: map-get($colors, bg-primary);
+    border: 1px solid map-get($colors, gray-200);
+    border-radius: map-get($border-radius, lg);
+    padding: map-get($spacing, 4);
+    margin-bottom: map-get($spacing, 3);
+    cursor: pointer;
+    @include transition(all, 0.2s);
+    position: relative;
+    box-shadow: map-get($shadows, sm);
+
+    [data-theme="dark"] & {
+      background: map-get($dark-colors, bg-tertiary);
+      border-color: map-get($dark-colors, border);
+    }
+
+    &:hover {
+      box-shadow: map-get($shadows, md);
+      transform: translateY(-2px);
+      border-color: map-get($colors, primary-light);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: map-get($shadows, sm);
+    }
+
+    // Status indicators - left border
+    &.todo {
+      border-left: 4px solid map-get($colors, gray-400);
+
+      &:hover {
+        border-left-color: map-get($colors, gray-500);
+      }
+    }
+
+    &.in-progress,
+    &.IN_PROGRESS {
+      border-left: 4px solid map-get($colors, warning);
+
+      &:hover {
+        border-left-color: map-get($colors, warning-light);
+      }
+    }
+
+    &.done,
+    &.DONE {
+      border-left: 4px solid map-get($colors, success);
+
+      &:hover {
+        border-left-color: map-get($colors, success-light);
+      }
+    }
+
+    // Priority indicators (optional)
+    &.priority-high::before {
+      content: "🔴";
+      position: absolute;
+      top: map-get($spacing, 2);
+      right: map-get($spacing, 2);
+      font-size: map-get($font-sizes, xs);
+    }
+
+    &.priority-medium::before {
+      content: "🟡";
+      position: absolute;
+      top: map-get($spacing, 2);
+      right: map-get($spacing, 2);
+      font-size: map-get($font-sizes, xs);
+    }
+  }
+
+  &-title {
+    font-size: map-get($font-sizes, base);
+    font-weight: map-get($font-weights, semibold);
+    color: map-get($colors, text-primary);
+    margin-bottom: map-get($spacing, 2);
+    line-height: 1.4;
+    word-wrap: break-word;
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  &-description {
+    color: map-get($colors, text-secondary);
+    font-size: map-get($font-sizes, sm);
+    line-height: 1.5;
+    margin-bottom: map-get($spacing, 4);
+    word-wrap: break-word;
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-secondary);
+    }
+
+    // Truncate long descriptions
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &-meta {
+    @include flex-between;
+    font-size: map-get($font-sizes, xs);
+    color: map-get($colors, text-muted);
+    margin-top: map-get($spacing, 3);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-muted);
+    }
+  }
+
+  &-actions {
+    display: flex;
+    gap: map-get($spacing, 2);
+    opacity: 0;
+    @include transition(opacity, 0.2s);
+    margin-top: map-get($spacing, 3);
+
+    .task-card:hover & {
+      opacity: 1;
+    }
+
+    .btn {
+      padding: map-get($spacing, 1) map-get($spacing, 2);
+      font-size: map-get($font-sizes, xs);
+      border-radius: map-get($border-radius, sm);
+    }
+  }
+
+  &-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: map-get($spacing, 1);
+    margin-top: map-get($spacing, 2);
+
+    .tag {
+      background: map-get($colors, primary);
+      color: white;
+      padding: map-get($spacing, 1) map-get($spacing, 2);
+      border-radius: map-get($border-radius, sm);
+      font-size: map-get($font-sizes, xs);
+      font-weight: map-get($font-weights, medium);
+    }
+  }
+}
+
+// ===== DROP ZONE =====
+.drop-zone {
+  border: 2px dashed map-get($colors, gray-300);
+  border-radius: map-get($border-radius, lg);
+  padding: map-get($spacing, 8);
+  text-align: center;
+  color: map-get($colors, text-muted);
+  cursor: pointer;
+  @include transition;
+
+  [data-theme="dark"] & {
+    border-color: map-get($dark-colors, border);
+    color: map-get($dark-colors, text-muted);
+  }
+
+  &:hover {
+    border-color: map-get($colors, primary);
+    color: map-get($colors, primary);
+    background: rgba(map-get($colors, primary), 0.05);
+  }
+}
+
+// ===== MODALS =====
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  @include flex-center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  @include transition(all, 0.3s);
+  backdrop-filter: blur(4px);
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &-content {
+    @include card-style;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    @include transition(transform);
+
+    .modal.show & {
+      transform: scale(1);
+    }
+  }
+
+  &-header {
+    @include flex-between;
+    padding: map-get($spacing, 6);
+    border-bottom: 1px solid map-get($colors, gray-200);
+
+    [data-theme="dark"] & {
+      border-color: map-get($dark-colors, border);
+    }
+  }
+
+  &-title {
+    font-size: map-get($font-sizes, xl);
+    font-weight: map-get($font-weights, semibold);
+    color: map-get($colors, text-primary);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  &-close {
+    @extend .btn-icon;
+    font-size: map-get($font-sizes, lg);
+  }
+
+  &-body {
+    padding: map-get($spacing, 6);
+  }
+
+  &-footer {
+    padding: map-get($spacing, 4) map-get($spacing, 6);
+    border-top: 1px solid map-get($colors, gray-200);
+    display: flex;
+    gap: map-get($spacing, 3);
+    justify-content: flex-end;
+
+    [data-theme="dark"] & {
+      border-color: map-get($dark-colors, border);
+    }
+  }
+}
+
+// ===== USER INFO =====
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacing, 3);
+  padding: map-get($spacing, 2) map-get($spacing, 4);
+  border-radius: map-get($border-radius, lg);
+  background: map-get($colors, gray-50);
+
+  [data-theme="dark"] & {
+    background: map-get($colors, gray-700);
+  }
+
+  &.hidden {
+    display: none;
+  }
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, map-get($colors, primary) 0%, map-get($colors, primary-light) 100%);
+  color: white;
+  border-radius: map-get($border-radius, full);
+  @include flex-center;
+  font-size: map-get($font-sizes, sm);
+  font-weight: map-get($font-weights, semibold);
+}
+
+.username {
+  font-size: map-get($font-sizes, sm);
+  font-weight: map-get($font-weights, medium);
+  color: map-get($colors, text-primary);
+
+  [data-theme="dark"] & {
+    color: map-get($dark-colors, text-primary);
+  }
+}
+
+// ===== UTILITIES =====
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-2 {
+  margin-bottom: map-get($spacing, 4) !important;
+}
+
+.search-info {
+  color: map-get($colors, text-muted) !important;
+  font-size: map-get($font-sizes, sm) !important;
+
+  [data-theme="dark"] & {
+    color: map-get($dark-colors, text-muted) !important;
+  }
+}
+
+// ===== ADDITIONAL COMPONENTS FOR LEGACY SUPPORT =====
+
+// Status section for index-clean.html
+.subtitle {
+  font-size: map-get($font-sizes, lg);
+  margin-bottom: map-get($spacing, 8);
+  opacity: 0.9;
+  color: map-get($colors, text-secondary);
+
+  [data-theme="dark"] & {
+    color: map-get($dark-colors, text-secondary);
+  }
+}
+
+.status {
+  @include card-style;
+  padding: map-get($spacing, 5);
+  margin: map-get($spacing, 5) 0;
+  text-align: center;
+
+  h3 {
+    font-size: map-get($font-sizes, lg);
+    font-weight: map-get($font-weights, semibold);
+    margin-bottom: map-get($spacing, 3);
+    color: map-get($colors, text-primary);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+}
+
+// Section component for index-complete.html and index.html
+.section {
+  @include card-style;
+  padding: map-get($spacing, 5);
+  margin: map-get($spacing, 5) 0;
+
+  h3 {
+    font-size: map-get($font-sizes, lg);
+    font-weight: map-get($font-weights, semibold);
+    margin-bottom: map-get($spacing, 4);
+    color: map-get($colors, text-primary);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  h4 {
+    font-size: map-get($font-sizes, base);
+    font-weight: map-get($font-weights, medium);
+    margin-bottom: map-get($spacing, 3);
+    color: map-get($colors, text-primary);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+}
+
+// Task items styling
+.task-item {
+  @include card-style;
+  padding: map-get($spacing, 4);
+  margin: map-get($spacing, 3) 0;
+  border-left: 4px solid map-get($colors, success);
+  @include transition;
+
+  &:hover {
+    @include hover-lift;
+    box-shadow: map-get($shadows, md);
+  }
+
+  &.task-todo {
+    border-left-color: map-get($colors, warning);
+  }
+
+  &.task-progress {
+    border-left-color: map-get($colors, primary);
+  }
+
+  &.task-done {
+    border-left-color: map-get($colors, success);
+  }
+
+  strong {
+    color: map-get($colors, text-primary);
+    font-weight: map-get($font-weights, semibold);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+}
+
+// Response area
+#response {
+  @include card-style;
+  padding: map-get($spacing, 4);
+  margin-top: map-get($spacing, 5);
+  background: rgba(map-get($colors, gray-900), 0.05);
+  border: 1px solid map-get($colors, gray-300);
+
+  [data-theme="dark"] & {
+    background: rgba(map-get($colors, gray-100), 0.05);
+    border-color: map-get($dark-colors, border);
+  }
+
+  h4 {
+    font-size: map-get($font-sizes, base);
+    font-weight: map-get($font-weights, semibold);
+    margin-bottom: map-get($spacing, 3);
+    color: map-get($colors, text-primary);
+
+    [data-theme="dark"] & {
+      color: map-get($dark-colors, text-primary);
+    }
+  }
+
+  p {
+    margin-bottom: map-get($spacing, 2);
+    font-size: map-get($font-sizes, sm);
+
+    strong {
+      font-weight: map-get($font-weights, semibold);
+    }
+  }
+}
+
+// Lists and containers
+#projects-container,
+#tasks-container {
+  margin-top: map-get($spacing, 4);
+}
+
+#projects-list,
+#tasks-section,
+#task-form {
+  margin-top: map-get($spacing, 6);
+
+  &.hidden {
+    display: none;
+  }
+}
+
+// Status indicators
+#backend-status {
+  font-weight: map-get($font-weights, semibold);
+}
+
+// Centered layout for clean page
+body.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+
+  .container {
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+  }
+}
+
+// ===== RESPONSIVE =====
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 map-get($spacing, 3);
+  }
+
+  .board-columns {
+    gap: map-get($spacing, 4);
+  }
+
+  .board-column {
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    &-content {
+      padding: map-get($spacing, 3) map-get($spacing, 4);
+    }
+
+    &-title {
+      font-size: map-get($font-sizes, lg);
+    }
+
+    &-controls {
+      gap: map-get($spacing, 2);
+    }
+  }
+
+  .app-icon {
+    width: 32px;
+    height: 32px;
+    font-size: map-get($font-sizes, base);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board-columns {
+    gap: map-get($spacing, 3);
+  }
+
+  .board-column {
+    min-width: 260px;
+  }
+
+  .user-details {
+    display: none;
+  }
+
+  .modal-content {
+    width: 95%;
+    margin: map-get($spacing, 4);
+  }
+
+  .card {
+    padding: map-get($spacing, 4);
+
+    &-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: map-get($spacing, 3);
+    }
+  }
+}

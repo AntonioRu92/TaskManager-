@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="css/styles.css?v=2.0" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📋 Task Manager</h1>
+
+      <!-- Status del Sistema -->
+      <div class="section">
+        <h3>🔍 Stato del Sistema</h3>
+        <p>Backend API: <span id="backend-status">Verificando...</span></p>
+        <button class="btn" onclick="testBackend()">Testa Backend</button>
+      </div>
+
+      <!-- Login Section -->
+      <div class="section" id="auth-section">
+        <h3>🔐 Autenticazione</h3>
+        <button class="btn" onclick="showLogin()">Accedi</button>
+        <button class="btn btn-secondary" onclick="showRegister()">Registrati</button>
+
+        <div id="login-form" style="display: none">
+          <div class="form-group">
+            <label>Username:</label>
+            <input type="text" id="username" placeholder="Inserisci username (min 3 caratteri)" required />
+          </div>
+          <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Inserisci password (min 6 caratteri)" required />
+          </div>
+          <button class="btn" onclick="login()" id="login-btn">Login</button>
+          <button class="btn btn-secondary" onclick="register()" id="register-btn" style="display: none">
+            Completa Registrazione
+          </button>
+          <button class="btn" onclick="switchToRegister()" id="switch-register-btn">Passa a Registrazione</button>
+          <button class="btn" onclick="switchToLogin()" id="switch-login-btn" style="display: none">
+            Torna al Login
+          </button>
+        </div>
+      </div>
+
+      <!-- Task Manager Section -->
+      <div class="section" id="task-manager">
+        <h3>✅ Gestione Task</h3>
+
+        <!-- Create Project -->
+        <div class="form-group">
+          <label>Nome Progetto:</label>
+          <input type="text" id="project-name" placeholder="Nome del progetto" />
+        </div>
+        <div class="form-group">
+          <label>Descrizione Progetto:</label>
+          <input type="text" id="project-desc" placeholder="Descrizione del progetto" />
+        </div>
+        <button class="btn" onclick="createProject()">Crea Progetto</button>
+
+        <!-- Project List -->
+        <div id="projects-list">
+          <h4>📁 I miei progetti:</h4>
+          <div id="projects-container"></div>
+          <button class="btn btn-secondary" onclick="loadProjects()">Ricarica Progetti</button>
+        </div>
+
+        <!-- Create Task -->
+        <div id="task-form" style="display: none">
+          <h4>➕ Aggiungi Task</h4>
+          <div class="form-group">
+            <label>Titolo Task:</label>
+            <input type="text" id="task-title" placeholder="Titolo del task" />
+          </div>
+          <div class="form-group">
+            <label>Descrizione Task:</label>
+            <textarea id="task-desc" placeholder="Descrizione del task" rows="3"></textarea>
+          </div>
+          <button class="btn" onclick="createTask()">Crea Task</button>
+        </div>
+
+        <!-- Tasks List -->
+        <div id="tasks-section" style="display: none">
+          <h4>📋 Tasks del progetto</h4>
+          <div id="tasks-container"></div>
+          <button class="btn btn-secondary" onclick="loadTasks()">Ricarica Tasks</button>
+        </div>
+      </div>
+
+      <!-- Response Area -->
+      <div class="section">
+        <div id="response" style="display: none"></div>
+      </div>
+    </div>
+
+    <script>
+      let currentToken = null;
+      let currentProjectId = null;
+
+      // Test Backend
+      async function testBackend() {
+        showResponse("⏳ Testing backend...");
+
+        try {
+          const response = await fetch("http://localhost:8080/api/auth/test");
+
+          if (response.ok) {
+            const data = await response.text();
+            showResponse(`<span class="success">✅ ${data}</span>`);
+            document.getElementById("backend-status").innerHTML = '<span class="success">✅ Online</span>';
+          } else {
+            showResponse(`<span class="error">❌ Backend Error: ${response.status}</span>`);
+            document.getElementById("backend-status").innerHTML = '<span class="error">❌ Offline</span>';
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore: ${error.message}</span>`);
+          document.getElementById("backend-status").innerHTML = '<span class="error">❌ Offline</span>';
+        }
+      }
+
+      // Show/Hide Functions
+      function showLogin() {
+        const form = document.getElementById("login-form");
+        if (form.style.display === "none" || form.style.display === "") {
+          form.style.display = "block";
+          switchToLogin(); // Inizia sempre in modalità login
+        } else {
+          form.style.display = "none";
+        }
+      }
+
+      function showRegister() {
+        document.getElementById("login-form").style.display = "block";
+        switchToRegister();
+      }
+
+      function switchToLogin() {
+        document.getElementById("login-btn").style.display = "inline-block";
+        document.getElementById("register-btn").style.display = "none";
+        document.getElementById("switch-register-btn").style.display = "inline-block";
+        document.getElementById("switch-login-btn").style.display = "none";
+      }
+
+      function switchToRegister() {
+        document.getElementById("login-btn").style.display = "none";
+        document.getElementById("register-btn").style.display = "inline-block";
+        document.getElementById("switch-register-btn").style.display = "none";
+        document.getElementById("switch-login-btn").style.display = "inline-block";
+      }
+
+      function showResponse(message) {
+        const responseDiv = document.getElementById("response");
+        responseDiv.innerHTML = message;
+        responseDiv.style.display = "block";
+      }
+
+      // Authentication
+      async function login() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if (!username || !password) {
+          showResponse('<span class="error">❌ Inserisci username e password</span>');
+          return;
+        }
+
+        try {
+          const response = await fetch("http://localhost:8080/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            currentToken = data.accessToken; // Il backend restituisce 'accessToken', non 'token'
+            showResponse('<span class="success">✅ Login effettuato!</span>');
+
+            // Mostra sezione task manager
+            document.getElementById("task-manager").style.display = "block";
+            document.getElementById("login-form").style.display = "none";
+            loadProjects();
+          } else {
+            showResponse('<span class="error">❌ Credenziali non valide</span>');
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore: ${error.message}</span>`);
+        }
+      }
+
+      async function register() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        // Validazione client-side
+        if (!username || username.length < 3) {
+          showResponse('<span class="error">❌ Username deve avere almeno 3 caratteri</span>');
+          return;
+        }
+
+        if (!password || password.length < 6) {
+          showResponse('<span class="error">❌ Password deve avere almeno 6 caratteri</span>');
+          return;
+        }
+
+        try {
+          showResponse("⏳ Registrazione in corso...");
+
+          const response = await fetch("http://localhost:8080/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+
+          if (response.ok) {
+            showResponse('<span class="success">✅ Registrazione completata! Ora puoi fare login.</span>');
+            // Pulisci i campi e torna al login
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+            switchToLogin();
+          } else {
+            const errorMsg = await response.text();
+            showResponse(`<span class="error">❌ Errore: ${errorMsg}</span>`);
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore di connessione: ${error.message}</span>`);
+        }
+      }
+
+      // Project Management
+      async function createProject() {
+        const name = document.getElementById("project-name").value;
+        const description = document.getElementById("project-desc").value;
+
+        if (!name) {
+          showResponse('<span class="error">❌ Inserisci il nome del progetto</span>');
+          return;
+        }
+
+        try {
+          const response = await fetch("http://localhost:8080/api/projects", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${currentToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ name, description }),
+          });
+
+          if (response.ok) {
+            showResponse('<span class="success">✅ Progetto creato!</span>');
+            document.getElementById("project-name").value = "";
+            document.getElementById("project-desc").value = "";
+            loadProjects();
+          } else {
+            showResponse('<span class="error">❌ Errore nella creazione del progetto</span>');
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore: ${error.message}</span>`);
+        }
+      }
+
+      async function loadProjects() {
+        if (!currentToken) return;
+
+        try {
+          const response = await fetch("http://localhost:8080/api/projects", {
+            headers: { Authorization: `Bearer ${currentToken}` },
+          });
+
+          if (response.ok) {
+            const projects = await response.json();
+            displayProjects(projects);
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore nel caricamento progetti: ${error.message}</span>`);
+        }
+      }
+
+      function displayProjects(projects) {
+        const container = document.getElementById("projects-container");
+        container.innerHTML = "";
+
+        projects.forEach((project) => {
+          const div = document.createElement("div");
+          div.className = "task-item";
+          div.innerHTML = `
+                    <strong>${project.name}</strong><br>
+                    ${project.description || "Nessuna descrizione"}<br>
+                    <button class="btn" onclick="selectProject(${project.id}, '${
+            project.name
+          }')">Gestisci Tasks</button>
+                `;
+          container.appendChild(div);
+        });
+      }
+
+      function selectProject(projectId, projectName) {
+        currentProjectId = projectId;
+        document.getElementById("task-form").style.display = "block";
+        document.getElementById("tasks-section").style.display = "block";
+        showResponse(`<span class="success">✅ Progetto selezionato: ${projectName}</span>`);
+        loadTasks();
+      }
+
+      // Task Management
+      async function createTask() {
+        const title = document.getElementById("task-title").value;
+        const description = document.getElementById("task-desc").value;
+
+        if (!title || !currentProjectId) {
+          showResponse('<span class="error">❌ Inserisci il titolo del task e seleziona un progetto</span>');
+          return;
+        }
+
+        try {
+          const response = await fetch(`http://localhost:8080/api/projects/${currentProjectId}/tasks`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${currentToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ title, description, status: "TODO" }),
+          });
+
+          if (response.ok) {
+            showResponse('<span class="success">✅ Task creato!</span>');
+            document.getElementById("task-title").value = "";
+            document.getElementById("task-desc").value = "";
+            loadTasks();
+          } else {
+            showResponse('<span class="error">❌ Errore nella creazione del task</span>');
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore: ${error.message}</span>`);
+        }
+      }
+
+      async function loadTasks() {
+        if (!currentToken || !currentProjectId) return;
+
+        try {
+          const response = await fetch(`http://localhost:8080/api/projects/${currentProjectId}/tasks`, {
+            headers: { Authorization: `Bearer ${currentToken}` },
+          });
+
+          if (response.ok) {
+            const tasks = await response.json();
+            displayTasks(tasks);
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore nel caricamento tasks: ${error.message}</span>`);
+        }
+      }
+
+      function displayTasks(tasks) {
+        const container = document.getElementById("tasks-container");
+        container.innerHTML = "";
+
+        tasks.forEach((task) => {
+          const div = document.createElement("div");
+          div.className = `task-item task-${task.status.toLowerCase()}`;
+          div.innerHTML = `
+                    <strong>${task.title}</strong> [${task.status}]<br>
+                    ${task.description || "Nessuna descrizione"}<br>
+                    <button class="btn" onclick="updateTaskStatus(${task.id}, '${task.title}', '${
+            task.description || ""
+          }', 'IN_PROGRESS')">In Progress</button>
+                    <button class="btn" onclick="updateTaskStatus(${task.id}, '${task.title}', '${
+            task.description || ""
+          }', 'DONE')">Completato</button>
+                    <button class="btn" onclick="updateTaskStatus(${task.id}, '${task.title}', '${
+            task.description || ""
+          }', 'TODO')">TODO</button>
+                `;
+          container.appendChild(div);
+        });
+      }
+
+      async function updateTaskStatus(taskId, title, description, status) {
+        if (!currentToken || !currentProjectId) {
+          showResponse('<span class="error">❌ Seleziona un progetto prima</span>');
+          return;
+        }
+
+        try {
+          const response = await fetch(`http://localhost:8080/api/projects/${currentProjectId}/tasks/${taskId}`, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${currentToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              title: title,
+              description: description,
+              status: status,
+            }),
+          });
+
+          if (response.ok) {
+            showResponse(`<span class="success">✅ Task aggiornato a ${status}</span>`);
+            loadTasks();
+          } else {
+            showResponse('<span class="error">❌ Errore nell\'aggiornamento del task</span>');
+          }
+        } catch (error) {
+          showResponse(`<span class="error">❌ Errore: ${error.message}</span>`);
+        }
+      }
+
+      // Auto-test backend on load
+      window.onload = function () {
+        testBackend();
+      };
+    </script>
+  </body>
+</html>
